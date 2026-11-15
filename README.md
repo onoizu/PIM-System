@@ -1,48 +1,71 @@
-# COMP3211 — Personal Information Manager System 
+# Personal Information Manager
 
-A local command-line PIM following the Group 44 design. The application uses
-only the Java standard library. The build targets Java 17.
+A local command-line app for notes, tasks, events and contacts. Keep different
+record types in one collection, find them with Boolean search expressions, and
+save your data to a `.pim` file. The application runs offline and uses only the
+Java standard library.
 
-## Build and run
+## What it does
 
-From this directory, with a JDK (17 or newer) on your PATH:
+- Create, display, update and delete records using stable numeric IDs.
+- Search by record type, text or time, with `&&`, `||`, `!` and parentheses.
+- Update several fields together. If a value is invalid, the whole edit is rejected.
+- Save and restore the collection, including record IDs and the next available ID.
+- Ask before overwriting a file, loading over unsaved changes or exiting with unsaved data.
 
-    ./scripts/build.sh
-    java -jar build/pim.jar
+Event alarm times are stored for display and search; the app does not send notifications.
 
-At the prompt, enter:
+## Get started
 
-    create note text="Review the project requirements"
-    search type = note && text contains "project"
-    save "notes.pim"
-    exit
+Install JDK 17 or later. On macOS or Linux, run these commands from the project root:
 
+```bash
+./scripts/build.sh
+java -jar build/pim.jar
+```
 
+In IntelliJ IDEA, open the project folder, select an installed JDK, and run
+`app.Main`. Use the project root as the working directory.
 
-Run all JUnit 4.13.1 tests with `./scripts/test.sh`. The test dependencies
-are bundled in `lib/test/` for offline use. The script runs the model tests
-and CLI tests separately.
+At the `pim>` prompt, try:
 
-In IntelliJ IDEA, open the PIM directory and run `app.Main` to start the
-application. Use the gutter Run button beside a test class or `@Test` method
-to run it with JUnit.
+```text
+create note text="Book a meeting room"
+create task description="Prepare meeting agenda" deadline="2026-11-20 09:00"
+search type = task && description contains "meeting"
+update 2 deadline="2026-11-20 10:00"
+print 2
+save "organizer.pim"
+exit
+```
 
-## Source layout
+These IDs assume a fresh session. Use the IDs returned by the app in your own session.
+Type `help` for commands or `help search` for search syntax. Text matching is
+case-sensitive, and times use `yyyy-MM-dd HH:mm`. Data stays in memory until
+you explicitly save it.
 
-- src/main/java/app wires the application.
-- src/main/java/model owns records, validation, search, and persistence.
-- src/main/java/controller parses commands and manages the session.
-- src/main/java/view reads the console and formats output.
-- src/test/java/tests contains model unit tests and console scenarios.
-- lib/test contains JUnit and Hamcrest for the test classpath.
-- scripts contains the build and test entry points.
-- docs contains the design and both manuals. The manual and report sources are in docs/source.
-- Requirements-Coverage.pdf and Model-Line-Coverage.pdf are at the source root,
-  as required by the project brief.
+## Architecture
 
-The model uses immutable records and replaces a record only after complete
-validation. Lookup and mutation use an ID map. Search parses one criterion,
-scans the collection, and sorts only the matching records. Loading validates a
-candidate snapshot before installing it. Save writes a sibling temporary file
-before replacing the destination.
+The app follows MVC, with the model independent of console input and output:
 
+- **Model** (`model`): records, field validation, ID allocation, search criteria and file storage.
+- **Controller** (`controller`): command parsing, operation dispatch, confirmations and unsaved state.
+- **View** (`view`): terminal input, prompts and formatted output.
+- **Entry point** (`app.Main`): constructs the services and starts the command loop.
+
+Records are immutable. Updates construct and validate a replacement before
+changing the collection. Search expressions are parsed into a criterion tree;
+matching records are returned in ID order. Loading validates the complete file
+before replacing the active collection. Saving writes a temporary file before
+replacing the destination.
+
+## Build and test
+
+```bash
+./scripts/test.sh
+```
+
+The script rebuilds the app and runs 28 model tests and 7 console tests.
+JUnit and Hamcrest are bundled in `lib/test/` for offline testing; the running
+application has no external dependencies. The source is under `src/main/java/`,
+and tests are under `src/test/java/`.

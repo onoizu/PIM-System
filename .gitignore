@@ -1,4 +1,6 @@
 /build/
 /out/
+/.idea/workspace.xml
+/.idea/shelf/
 .DS_Store
 *.pim
