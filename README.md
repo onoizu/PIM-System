@@ -7,6 +7,8 @@ Java standard library.
 
 ## What it does
 
+
+
 - Create, display, update and delete records using stable numeric IDs.
 - Search by record type, text or time, with `&&`, `||`, `!` and parentheses.
 - Update several fields together. If a value is invalid, the whole edit is rejected.
