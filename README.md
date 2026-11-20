@@ -1,4 +1,4 @@
-# Personal Information Manager
+# 📝Personal Information Manager
 
 A local command-line app for notes, tasks, events and contacts. Keep different
 record types in one collection, find them with Boolean search expressions, and
