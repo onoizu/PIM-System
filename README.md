@@ -2,7 +2,8 @@
 
 A local command-line app for notes, tasks, events and contacts. Keep different
 record types in one collection, find them with Boolean search expressions, and
-save your data to a `.pim` file. The application runs offline and uses only the
+save your data to a `.pim` file. 
+The application runs offline and uses only the
 Java standard library.
 
 ## What it does
