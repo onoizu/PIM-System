@@ -7,8 +7,6 @@ Java standard library.
 
 ## What it does
 
-
-
 - Create, display, update and delete records using stable numeric IDs.
 - Search by record type, text or time, with `&&`, `||`, `!` and parentheses.
 - Update several fields together. If a value is invalid, the whole edit is rejected.
@@ -45,6 +43,7 @@ These IDs assume a fresh session. Use the IDs returned by the app in your own se
 Type `help` for commands or `help search` for search syntax. Text matching is
 case-sensitive, and times use `yyyy-MM-dd HH:mm`. Data stays in memory until
 you explicitly save it.
+
 
 ## Architecture
 
